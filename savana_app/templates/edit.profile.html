@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+    <style>
+        .container{
+            width:400px;
+            margin:50px auto;
+            padding:20px;
+            background:white;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="text" name="name" value="{{ user.name }}" required>
+
+        <input type="email" name="email" value="{{ user.email }}" required>
+
+        <input type="file" name="profile_pic">
+
+        <button type="submit">Update Profile</button>
+    </form>
+</div>
+
+</body>
+</html>

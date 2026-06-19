@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+        }
+
+        .profile-card{
+            width:400px;
+            margin:50px auto;
+            background:#fff;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+.edit-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    background:#28a745;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.edit-btn:hover{
+    background:#218838;
+}
+        .profile-card img{
+            width:150px;
+            height:150px;
+            border-radius:50%;
+            object-fit:cover;
+            border:3px solid #007bff;
+        }
+
+        .profile-card h2{
+            margin-top:15px;
+            color:#333;
+        }
+
+        .profile-card p{
+            color:#666;
+            font-size:16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-card">
+
+    {% if user.profile_pic %}
+        <img src="{{ user.profile_pic.url }}" alt="Profile Picture">
+    {% else %}
+        <img src="https://via.placeholder.com/150" alt="Default Profile">
+    {% endif %}
+
+    <h2>{{ user.name }}</h2>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+
+    <a href="{% url 'edit_profile' %}" class="edit-btn">
+    Edit Profile
+</a>
+
+
+
+</div>
+
+</body>
+</html>

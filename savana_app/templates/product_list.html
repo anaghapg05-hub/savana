@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Products</title>
+
+    <style>
+        .card{
+            width:300px;
+            border:1px solid #ddd;
+            padding:15px;
+            margin:15px;
+            display:inline-block;
+            text-align:center;
+        }
+
+        .card img{
+            width:200px;
+            height:200px;
+            object-fit:cover;
+        }
+    </style>
+</head>
+<body>
+
+<h1>My Products</h1>
+
+<a href="{% url 'add_product' %}">
+    Add New Product
+</a>
+
+<hr>
+
+{% for product in products %}
+
+<div class="card">
+
+    <img src="{{ product.product_image.url }}">
+
+    <h3>{{ product.product_name }}</h3>
+
+    <p>{{ product.description }}</p>
+
+    <h4>₹{{ product.price }}</h4>
+
+</div>
+
+{% empty %}
+
+<h3>No products added yet.</h3>
+
+{% endfor %}
+
+</body>
+</html>
